@@ -1,0 +1,141 @@
+{
+  "mean_nd_2019_mw": 29358,
+  "mean_nd_2025_mw": 26158,
+  "mean_nd_change_2019_2025_pct": -10.9,
+  "peak_nd_2019_mw": 47081,
+  "peak_nd_2025_mw": 45924,
+  "solar_capacity_2019_mw": 12844,
+  "solar_capacity_2025_mw": 20813,
+  "max_half_hour": {
+    "mw": 47382,
+    "local_time": "2026-01-05 17:00:00+00:00"
+  },
+  "min_half_hour": {
+    "mw": 12626,
+    "local_time": "2026-05-24 13:00:00+01:00"
+  },
+  "june_weekday_1300_mw": {
+    "2019": 29379,
+    "2025": 21203,
+    "change_pct": -27.8
+  },
+  "june_weekday_1700_1959_mw": {
+    "2019": 31479,
+    "2025": 26241,
+    "change_pct": -16.6
+  },
+  "jan_weekday_profile_peak_mw": {
+    "2019": 45334,
+    "2025": 42343
+  },
+  "heating_sensitivity_mw_per_degC": 850,
+  "heating_sensitivity_note": "weekday daily mean ND vs 6-city mean temperature, days under 14C, 2023-2025",
+  "cv_mean": {
+    "naive_2d": {
+      "mae_mw": 2654,
+      "mape_pct": 10.4
+    },
+    "seasonal_naive_7d": {
+      "mae_mw": 2077,
+      "mape_pct": 7.96
+    },
+    "lgbm_calendar_lags": {
+      "mae_mw": 1412,
+      "mape_pct": 5.52
+    },
+    "lgbm_with_weather": {
+      "mae_mw": 903,
+      "mape_pct": 3.5
+    }
+  },
+  "holdout_period": [
+    "2026-01-01",
+    "2026-10-07"
+  ],
+  "holdout": {
+    "naive_2d": {
+      "mae_mw": 2651.5,
+      "mape_pct": 11.158
+    },
+    "seasonal_naive_7d": {
+      "mae_mw": 2086.6,
+      "mape_pct": 8.572
+    },
+    "lgbm_calendar_lags": {
+      "mae_mw": 1523.7,
+      "mape_pct": 6.476
+    },
+    "lgbm_with_weather": {
+      "mae_mw": 900.1,
+      "mape_pct": 3.871
+    }
+  },
+  "holdout_daily_peak": {
+    "lgbm_with_weather": {
+      "mae_mw": 684.5,
+      "mape_pct": 2.229
+    },
+    "neso_day_ahead": {
+      "mae_mw": 587.6,
+      "mape_pct": 1.887
+    },
+    "seasonal_naive_7d": {
+      "mae_mw": 1748.9,
+      "mape_pct": 5.449
+    },
+    "n_days": 279
+  },
+  "holdout_improvement_vs_seasonal_naive_pct": 54.8,
+  "top_features": [
+    {
+      "feature": "mean_same_period_3w",
+      "share": 0.549
+    },
+    {
+      "feature": "lag_7d",
+      "share": 0.254
+    },
+    {
+      "feature": "lag_2d",
+      "share": 0.049
+    },
+    {
+      "feature": "temp_24h_mean",
+      "share": 0.026
+    },
+    {
+      "feature": "solar_potential_mw",
+      "share": 0.017
+    }
+  ],
+  "holdout_mape_by_hour_worst": {
+    "13": 7.16,
+    "14": 7.0,
+    "12": 6.77
+  },
+  "holdout_mape_by_hour_best": {
+    "20": 2.31,
+    "19": 2.42,
+    "21": 2.57
+  },
+  "holdout_mape_by_month": {
+    "1": 2.46,
+    "2": 2.75,
+    "3": 3.79,
+    "4": 4.59,
+    "5": 3.91,
+    "6": 4.25,
+    "7": 4.58,
+    "8": 3.91,
+    "9": 4.24,
+    "10": 5.09
+  },
+  "holdout_worst_days": {
+    "2026-07-02": 13.4,
+    "2026-06-13": 11.51,
+    "2026-09-20": 10.15,
+    "2026-07-03": 9.77,
+    "2026-10-05": 8.88
+  },
+  "days_model_beats_neso_on_peak_pct": 41.6
+}

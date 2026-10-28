@@ -1,0 +1,26 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Feature pipeline tests
+        run: pytest -q
+      - name: Saved model loads and beats the seasonal naive baseline on committed hold-out rows
+        run: |
+          python - <<'PY'
+          import joblib, numpy as np, pandas as pd
+          m = joblib.load("models/lgbm_demand_day_ahead.joblib")
+          f = pd.read_csv("data/processed/holdout_features.csv")
+          p = m["model"].predict(f[m["features"]])
+          mape = np.mean(np.abs(p - f["nd"]) / f["nd"]) * 100
+          naive = np.mean(np.abs(f["lag_7d"] - f["nd"]) / f["nd"]) * 100
+          print(f"model MAPE {mape:.2f}% vs seasonal naive {naive:.2f}%")
+          assert mape < naive
+          PY
